@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lunava Fashion for Men and Women</title>
+  <link rel="shortcut icon" href="LUnava (1).png" type="image/x-icon">
+  <!-- Bootstrap CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    .navbar-brand {
+      font-weight: bold;
+      color: white;
+    }
+
+    .navbar {
+      background-color: blueviolet;
+    }
+
+    .carousel-item img {
+      object-fit: cover;
+      height: 300px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      background-color: rgb(136, 65, 201);
+      color: antiquewhite;
+      padding: 15px 0;
+      margin-top: 30px;
+    }
+
+    .herosection {
+      height: 350px;
+      background-image: url('pexels-polina-tankilevitch-3735641.jpg');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .herosection input[type="text"] {
+      width: 60%;
+      margin: 20px auto 0;
+      padding: 12px 20px;
+      border-radius: 30px;
+      border: none;
+      box-shadow: 0 0 5px rgba(0, 0, 255, 0.3);
+    }
+
+    .footer {
+      background-color: rgb(122, 71, 171);
+      color: antiquewhite;
+      padding: 30px 0;
+    }
+
+    .footer h5 {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .footer p {
+      font-size: 14px;
+    }
+
+    .footer .end {
+      background-color: rgb(76, 21, 127);
+      text-align: center;
+      padding: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <img src="Your paragraph text (1).jpg" alt="Logo" class="rounded-circle" height="40" width="40">
+        Lunava
+      </a>
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav text-center">
+          <li class="nav-item"><a class="nav-link text-white" href="#">Accessories</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="#">Men</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="#">Women</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="#">Footwear</a></li>
+        </ul>
+        <a href="log.html" class="btn btn-light ms-3">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="herosection">
+    <h1>THE STYLE EDIT</h1>
+    <h4>Head-to-Toe Fashion for Men & Women — Apparel, Accessories & More.</h4>
+    <input type="text" placeholder="🔍 Search here">
+  </div>
+
+  <!-- Women Carousel -->
+  <div class="section-title">Women Section</div>
+  <div id="womenCarousel" class="carousel slide container mt-3" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <div class="row justify-content-center">
+          <div class="col-md-4">
+            <img src="top.jpg" class="d-block w-100" alt="Women's Regular Fit">
+            <div class="text-center mt-2">
+              <b>Women's Regular Fit</b><br>At just - $449<br>
+              <button class="btn btn-primary mt-2">Add to Cart</button>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <img src="img 1.jpeg" class="d-block w-100" alt="Women's Regular Fit">
+            <div class="text-center mt-2">
+              <b>Women's Regular Fit</b><br>At just - $449<br>
+              <button class="btn btn-primary mt-2">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 2 -->
+      <div class="carousel-item">
+        <div class="row justify-content-center">
+          <div class="col-md-4">
+            <img src="imgg.jpeg" class="d-block w-100" alt="Women's Regular Fit">
+            <div class="text-center mt-2">
+              <b>Women's Regular Fit</b><br>At just - $449<br>
+              <button class="btn btn-primary mt-2">Add to Cart</button>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <img src="toop.jpeg" class="d-block w-100" alt="Women's Regular Fit">
+            <div class="text-center mt-2">
+              <b>Women's Regular Fit</b><br>At just - $449<br>
+              <button class="btn btn-primary mt-2">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#womenCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#womenCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+
+  <!-- Men Carousel -->
+  <div class="section-title">Men Section</div>
+  <div id="menCarousel" class="carousel slide container mt-3" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <div class="row justify-content-center">
+          <div class="col-md-4">
+            <img src="men.jpeg" class="d-block w-100" alt="Men's Regular Fit">
+            <div class="text-center mt-2">
+              <b>Men's Regular Fit</b><br>At just - $349<br>
+              <button class="btn btn-primary mt-2">Add to Cart</button>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <img src="men1.jpeg" class="d-block w-100" alt="Men's Regular Fit">
+            <div class="text-center mt-2">
+              <b>Men's Regular Fit</b><br>At just - $349<br>
+              <button class="btn btn-primary mt-2">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 2 -->
+      <div class="carousel-item">
+        <div class="row justify-content-center">
+          <div class="col-md-4">
+            <img src="men2.jpeg" class="d-block w-100" alt="Men's Regular Fit">
+            <div class="text-center mt-2">
+              <b>Men's Regular Fit</b><br>At just - $349<br>
+              <button class="btn btn-primary mt-2">Add to Cart</button>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <img src="men3.jpeg" class="d-block w-100" alt="Men's Regular Fit">
+            <div class="text-center mt-2">
+              <b>Men's Regular Fit</b><br>At just - $349<br>
+              <button class="btn btn-primary mt-2">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#menCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#menCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer mt-5">
+    <div class="container">
+      <div class="row text-center text-md-start">
+        <div class="col-md-4">
+          <h5>Get to Know Us</h5>
+          <p>About Lunava</p>
+          <p>Careers</p>
+          <p>Lunava Science</p>
+        </div>
+        <div class="col-md-4">
+          <h5>Connect with Us</h5>
+          <p>Facebook</p>
+          <p>Twitter</p>
+          <p>Instagram</p>
+        </div>
+        <div class="col-md-4">
+          <h5>Let Us Help You</h5>
+          <p>Lunava App Download</p>
+          <p>Your Account</p>
+          <p>Returns Centre</p>
+          <p>Help</p>
+        </div>
+      </div>
+      <div class="end mt-4">
+        © 2025 Lunava.com | Terms | Privacy | Ads
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

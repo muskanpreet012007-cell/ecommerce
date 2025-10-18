@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lunava Fashion for Men and Women</title>
+    <link rel="shortcut icon" href="LUnava (1).png" type="image/x-icon">
+    <style>
+        /* BASE STYLES & RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box; /* Crucial for responsive layout */
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: rgb(248, 245, 244);
+        }
+        a {
+            text-decoration: none;
+            color: white;
+        }
+        
+        /* NAVBAR */
+        .navbar {
+            min-height: 70px;
+            width: 100%;
+            background-color: blueviolet;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            position: relative;
+        }
+        
+        /* LEFT SIDE: LOGO AND NAME */
+        .nav-brand-container {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0; 
+        }
+        .navlogo {
+            height: 40px;
+            width: 40px;
+            background-image: url("Your paragraph text (1).jpg");
+            background-size: cover;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        .website-name {
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        /* CENTERED NAVIGATION LINKS (Desktop) */
+        .navlinks-wrapper {
+            position: static;
+            display: flex;
+            justify-content: center;
+            flex-grow: 1;
+            transform: none;
+        }
+
+        .navlinks {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            padding-left: 0;
+        }
+        .navlinks li {
+            list-style: none;
+        }
+        .navlinks a {
+            font-size: 18px;
+            padding: 10px 15px;
+            transition: opacity 0.3s;
+            display: block;
+            white-space: nowrap;
+        }
+        .navlinks a:hover {
+            opacity: 0.8;
+        }
+
+        /* LOGIN BUTTON (Right Side) */
+        .login-btn {
+            font-size: 15px;
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            color: blueviolet;
+            background-color: white;
+            cursor: pointer;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+        
+        /* BURGER MENU (Hidden on desktop) */
+        .burger {
+            display: none;
+            font-size: 30px;
+            color: white;
+            cursor: pointer;
+            position: absolute;
+            right: 80px;
+        }
+
+        /* HERO SECTION */
+        .herosection {
+            height: 350px;
+            width: 100%;
+            background-image: url(pexels-polina-tankilevitch-3735641.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0 15px;
+        }
+        .herosection h1 {
+            color: rgb(247, 246, 249);
+            font-size: 2.5rem;
+            padding: 0;
+            margin-bottom: 5px;
+        }
+        .herosection h2 {
+            color: rgb(243, 241, 245);
+            font-size: 1.2rem;
+            margin-top: 0;
+            text-align: center;
+        }
+        input[type="text"] {
+            height: 50px;
+            width: 90%;
+            max-width: 600px;
+            margin-top: 30px;
+            padding: 0 15px;
+            background-color: white;
+            box-shadow: 0 0 4px blue;
+            border: none;
+            border-radius: 30px;
+        }
+        
+        /* SECTION TITLES */
+        .text, .text1 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgb(136, 65, 201);
+            font-size: 2rem;
+            color: antiquewhite;
+            height: 60px;
+            width: 100%;
+            margin-top: 40px;
+        }
+
+        /* PRODUCT GRIDS (4-Product Layout) */
+        .main, .main1 {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 30px; 
+            padding: 30px 10px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .card, .card1 {
+            width: 220px; 
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: margin-top 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding-bottom: 10px;
+            background-color: white;
+        }
+        .card-img, .card-img1, .card-img2, .card-img3, 
+        .card1-img, .card1-img1, .card1-img2, .card1-img3 {
+            height: 250px;
+            width: 100%;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+        }
+        /* Image mapping remains the same (adjust as needed if files are different) */
+        .card-img { background-image: url("top.jpg"); }
+        .card-img1 { background-image: url("img 1.jpeg"); }
+        .card-img2 { background-image: url("imgg.jpeg"); }
+        .card-img3 { background-image: url("toop.jpeg"); } 
+        .card1-img { background-image: url("men.jpeg"); }
+        .card1-img1 { background-image: url("men1.jpeg"); }
+        .card1-img2 { background-image: url("men2.jpeg"); }
+        .card1-img3 { background-image: url("men3.jpeg"); }
+        
+        .box, .box1 {
+            width: 100%;
+            padding: 10px 5px 5px;
+            text-align: center;
+            border: none;
+        }
+        .btn {
+            background-color: blueviolet;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            margin-top: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn:hover {
+            background-color: rgb(110, 40, 170);
+        }
+
+        /* --- IMPROVED VERTICAL FOOTER STYLES --- */
+        .footer {
+            width: 100%;
+            background-color: rgb(122, 71, 171);
+            color: antiquewhite;
+            margin-top: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .foot1 {
+            width: 100%;
+            text-align: center;
+            padding: 15px 0;
+            background-color: rgb(100, 50, 150);
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .foot-main {
+            display: flex;
+            flex-direction: column; /* Force vertical stacking of columns */
+            align-items: center;
+            padding: 10px 0;
+            width: 100%;
+            max-width: 400px; /* Constrain the width for a clean look */
+        }
+        .foot-col {
+            width: 100%; 
+            padding: 10px 0;
+            text-align: center; /* Center text for clean vertical look */
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .foot-col:last-of-type {
+            border-bottom: none;
+        }
+        .foot {
+            font-size: 20px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .txt {
+            font-size: 14px;
+            padding: 3px 0;
+            display: block;
+        }
+        .end-container {
+            background-color: rgb(76, 21, 127);
+            width: 100%;
+            padding: 15px 0;
+        }
+        .end {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 14px;
+            flex-wrap: wrap;
+            color: antiquewhite;
+        }
+        .term {
+            padding: 10px 0 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            color: antiquewhite;
+        }
+        .logos {
+            height: 30px;
+            width: 30px;
+            margin-right: 10px;
+            margin-top: 0;
+        }
+        
+        /* MEDIA QUERIES FOR RESPONSIVENESS */
+        @media (max-width: 768px) {
+            
+            /* Navbar Mobile */
+            .burger {
+                display: block;
+                position: static;
+            }
+            .navbar {
+                justify-content: space-between; 
+            }
+            .navlinks-wrapper {
+                position: absolute;
+                top: 70px; 
+                left: 0;
+                width: 100%;
+                background-color: rgba(138, 43, 226, 0.95);
+                flex-direction: column;
+                z-index: 5;
+                height: 0;
+                overflow: hidden;
+                transition: height 0.3s ease-out;
+            }
+
+            .navlinks-wrapper.show {
+                display: flex;
+                height: 190px;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .navlinks {
+                flex-direction: column;
+                width: 100%;
+                padding: 10px 0;
+            }
+            .navlinks a {
+                border-top: 1px solid rgba(255, 255, 255, 0.2);
+                width: 100%;
+                text-align: center;
+            }
+            
+            /* Product Grid Mobile */
+            .card, .card1 {
+                width: 45%; 
+            }
+            .main, .main1 {
+                gap: 15px 10px;
+            }
+            
+            /* Footer: Vertical already, just ensuring bottom sections stack */
+            .end {
+                flex-direction: column;
+                gap: 5px;
+                padding: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="nav-brand-container">
+            <div class="navlogo"></div>
+            <span class="website-name">Lunava</span>
+        </div>
+
+        <div class="burger" id="burger">&#9776;</div>
+        
+        <div class="navlinks-wrapper" id="navLinksWrapper">
+            <ul class="navlinks" id="navLinks">
+                <li><a href="#">Accessories</a></li>
+                <li><a href="#">Men</a></li>
+                <li><a href="#">Women</a></li>
+                <li><a href="#">Footwear</a></li>
+            </ul>
+        </div>
+        
+        <a href="log.html" class="login-btn">Login</a>
+    </div>
+
+    <div class="herosection">
+        <h1>THE STYLE EDIT</h1>
+        <h2>Head-to-Toe Fashion for Men & Women — Apparel, Accessories & More.</h2>
+        <input type="text" placeholder="🔍 Search here">
+    </div>
+    
+    <section>
+        <div class="text">Women Section</div>
+        <div class="main">
+            <div class="card"><div class="card-img"></div><div class="box"><b>Women's Regular Fit</b><div class="card-info">At just - $449</div></div><button class="btn" data-cart-id="women-1">Add to Cart (0)</button></div>
+            <div class="card"><div class="card-img1"></div><div class="box"><b>Women's Regular Fit</b><div class="card-info">At just - $449</div></div><button class="btn" data-cart-id="women-2">Add to Cart (0)</button></div>
+            <div class="card"><div class="card-img2"></div><div class="box"><b>Women's Regular Fit</b><div class="card-info">At just - $449</div></div><button class="btn" data-cart-id="women-3">Add to Cart (0)</button></div>
+            <div class="card"><div class="card-img3"></div><div class="box"><b>Women's Regular Fit</b><div class="card-info">At just - $449</div></div><button class="btn" data-cart-id="women-4">Add to Cart (0)</button></div>
+        </div>
+
+        <div class="text1">Men Section</div>
+        <div class="main1">
+            <div class="card1"><div class="card1-img"></div><div class="box1"><b>Men's Regular Fit</b><div class="card1-info">At just - $349</div></div><button class="btn" data-cart-id="men-1">Add to Cart (0)</button></div>
+            <div class="card1"><div class="card1-img1"></div><div class="box"><b>Men's Regular Fit</b><div class="card1-info">At just - $349</div></div><button class="btn" data-cart-id="men-2">Add to Cart (0)</button></div>
+            <div class="card1"><div class="card1-img2"></div><div class="box"><b>Men's Regular Fit</b><div class="card1-info">At just - $349</div></div><button class="btn" data-cart-id="men-3">Add to Cart (0)</button></div>
+            <div class="card1"><div class="card1-img3"></div><div class="box"><b>Men's Regular Fit</b><div class="card1-info">At just - $349</div></div><button class="btn" data-cart-id="men-4">Add to Cart (0)</button></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="foot1">Back to top</div>
+        
+        <div class="foot-main">
+            <div class="foot-col">
+                <div class="foot">Get to Know Us</div>
+                <div class="txt">About Lunava</div>
+                <div class="txt">Careers</div>
+                <div class="txt">Lunava Science</div>
+            </div>
+            <div class="foot-col">
+                <div class="foot">Connect with Us</div>
+                <div class="txt">Facebook</div>
+                <div class="txt">Twitter</div>
+                <div class="txt">Instagram</div>
+            </div>
+            <div class="foot-col">
+                <div class="foot">Let Us Help You</div>
+                <div class="txt">Lunava App Download</div>
+                <div class="txt">Your Account</div>
+                <div class="txt">Returns Centre</div>
+                <div class="txt">Help</div>
+            </div>
+        </div>
+
+        <div class="end-container">
+            <div class="end">
+                <div class="end1">Condition for use & sale</div>
+                <div class="end1">Privacy Notice</div>
+                <div class="end1">Intrest based-Ads</div>
+            </div>
+            
+            <div class="term">
+                <div class="logos"></div>
+                <div class="div">©9645-3456, Lunava.com</div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        // --- Navbar Toggle Logic ---
+        const burger = document.getElementById("burger");
+        const navLinksWrapper = document.getElementById("navLinksWrapper");
+
+        burger.addEventListener("click", () => {
+            navLinksWrapper.classList.toggle("show");
+        });
+
+        // --- Back to Top Logic ---
+        document.querySelector(".foot1").addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        // --- Add to Cart Logic (JS Implementation) ---
+        
+        // A simple object to store the count for each unique product (using its data-cart-id)
+        let cartItems = {}; 
+        
+        // Get all buttons with the class 'btn'
+        const cartButtons = document.querySelectorAll(".btn");
+
+        cartButtons.forEach((button) => {
+            // Initialize count for this specific product ID
+            const productId = button.getAttribute('data-cart-id');
+            if (!cartItems[productId]) {
+                cartItems[productId] = 0;
+            }
+
+            button.addEventListener("click", () => {
+                // Increment the count for the specific product
+                cartItems[productId]++;
+
+                // Update the button text to show the new count
+                button.textContent = `Add to Cart (${cartItems[productId]})`;
+
+                // Optional: You could show a global cart count here too
+                // For demonstration, we'll just log it
+                const totalItems = Object.values(cartItems).reduce((sum, count) => sum + count, 0);
+                console.log(`Product ${productId} added. Total items in cart: ${totalItems}`);
+            });
+        });
+    </script>
+
+</body>
+</html>

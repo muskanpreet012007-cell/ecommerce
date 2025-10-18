@@ -1,0 +1,260 @@
+*{
+    margin:0px;padding: 0px;
+}
+h3{
+    text-align:center;
+      color: rgb(133, 63, 203);
+}
+.navlogo{
+    height: 50px;
+    width:50px;
+    background-image: url("Your paragraph text (1).jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    border-radius: 50%;
+}
+.navbar
+{
+    height:70px;
+    width: 100%;
+    background-color: blueviolet;
+    display:flex;
+    justify-content:space-evenly;
+    align-items: center;
+    
+}
+.navlinks{
+    display:flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+a{
+    font-size: 20px;
+    color:white;
+    text-decoration: none;
+       padding: 0px 30px;
+}
+button{
+    font-size: 15px;
+    padding:10px 30px;
+    border-radius: 20px;
+    border: none;
+
+}
+.herosection{
+    
+    height:350px;
+    width:100%;
+    background-image: url(pexels-polina-tankilevitch-3735641.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    margin-bottom: 30px;
+   
+}
+
+.herosection h1{
+    text-align: center;
+    color: rgb(247, 246, 249);
+    padding: 30px 0px;
+}
+.herosection h2{
+    text-align: center;
+    color: rgb(243, 241, 245);
+    margin-top: 35px;
+    
+}
+input[type="text"]{
+    height: 50px;
+    width: 60%;
+    margin-top: 70px;
+    margin-left: 20%;
+    background-color:white;
+    box-shadow: 0px 0px 4px blue;
+    padding: 0px 10px;
+border-radius:30px;
+}
+.search{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.text{
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    background-color: rgb(136, 65, 201);
+    font-size: 40px;
+    color: antiquewhite;
+    height: 60px;
+    width: 100%
+}
+b{
+    font-size: 200%;
+    color: color;
+    margin-left: 500px;
+}
+.card{
+height: 400px;
+    width: 300px;
+    border-radius: 10px;
+    border: 2px solid black;
+    padding: 0px 10px;
+    margin-left: 40px;
+}
+.img{
+      height:400px;
+    width:300px;
+    background-image: url("top.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+h1{
+    text-align:center;
+      color: rgb(133, 63, 203);
+}
+
+.article1{
+color: rgb(89, 40, 135);
+margin-left: 400px;
+padding: 10px 70px;
+margin-top: -350px;
+font-size: large;
+}
+.article2{
+    color: black;
+    margin-left: 300px;
+    margin-top: 10px;
+    margin-left: 400px;
+}
+.article3{
+    color: black;
+    margin-left: 300px;
+    margin-top: 10px;
+    margin-left: 400px;
+}
+.article4{
+    color: black;
+    margin-left: 300px;
+    margin-top: 10px;
+    margin-left: 400px;
+}
+.article5{
+    color: black;
+    margin-left: 300px;
+    margin-top: 10px;
+    margin-left: 400px;
+}.article6{
+    color: black;
+    margin-left: 300px;
+    margin-top: 10px;
+    margin-left: 400px;
+}
+.article6{
+    color: black;
+    margin-left: 300px;
+    margin-top: 10px;
+    margin-left: 400px;
+}
+.article7{
+    color: black;
+    margin-left: 300px;
+    margin-top: 10px;
+    margin-left: 400px;
+}
+.article8{
+    color: black;
+    margin-left: 300px;
+    margin-top: 10px;
+    margin-left: 400px;
+}
+h1{
+    color: black;
+}
+select{
+margin-left: 400px;
+margin-top: 30px;
+}
+b1{
+    color: black;
+}
+.rate1{
+    margin-left: 400px;
+}
+.footer{
+    height: 200px;
+    width: 100%;
+    background-color: rgb(122, 71, 171);
+    color: antiquewhite;
+    margin-top: 10%;
+}
+.foot{
+    margin-bottom: 20px;
+}
+.foot1{
+display: flex;
+justify-content: center;
+align-items: center;
+height: auto;
+background-color: antiquewhite;
+color:rgb(76, 21, 127);
+font-size: 20px;
+}
+.foot2{
+    color: antiquewhite;
+    margin-left: 20%;
+    font-size: 20px;
+margin-top: 20px;
+padding: 0px 0px 10px;
+}
+.txt{
+    font-size: 15px;
+    padding: 0px 0px 10px;
+
+}
+.foot3{
+    color: antiquewhite;
+    margin-left: 50%;
+    font-size: 20px;
+margin-top: -140px;
+padding: 0px 0px 10px;
+}
+.foot4{
+    color: antiquewhite;
+    margin-left: 70%;
+    font-size: 20px;
+margin-top: -140px;
+padding: 0px 0px 10px;
+}
+.footers{
+    height: 100px;
+    width: 200px;
+}
+.end{
+    height: 30%;
+    width: 100%;
+    display: inline-flex;
+    margin-top: -10px;
+      background-color: rgb(76, 21, 127);
+    color: antiquewhite;
+    display: flex;
+    justify-content: space-evenly;
+    text-align: center;
+}
+.term{
+    display: flex;
+    text-align: center;
+    justify-content: center;
+      background-color: rgb(76, 21, 127);
+    color: antiquewhite;
+}
+.logos{
+    height: 50px;
+    width:50px;
+    background-image: url("Your paragraph text (1).jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    border-radius: 50%;
+    margin-top: -15px;
+    margin-right: 10px;
+}

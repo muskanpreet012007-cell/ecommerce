@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Customer Dashboard</title>
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background-color: #f4f4f9;
+      color: #333;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: blueviolet;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+    }
+    .navlogo {
+      height: 40px;
+      width: 40px;
+      background-image: url("Your paragraph text (1).jpg");
+      background-size: cover;
+      background-position: center;
+      border-radius: 50%;
+    }
+    .navbar .burger {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .navlinks {
+      display: flex;
+      gap: 20px;
+    }
+    .navlinks a {
+      color: white;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+    .navlinks a:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+    .navbar button {
+      background: white;
+      color: blueviolet;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 60px; /* below navbar */
+      left: -250px;
+      width: 230px;
+      height: calc(100% - 60px);
+      background-color: blueviolet;
+      color: white;
+      transition: left 0.3s ease;
+      padding-top: 20px;
+      z-index: 90;
+    }
+    .sidebar.show {
+      left: 0;
+    }
+    .sidebar ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    .sidebar li {
+      margin: 15px 0;
+    }
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      display: block;
+      padding: 10px 20px;
+      border-left: 4px solid transparent;
+      transition: background 0.3s, border-left 0.3s;
+    }
+    .sidebar a:hover,
+    .sidebar a.active {
+      background-color: rgba(255, 255, 255, 0.15);
+      border-left: 4px solid #fff;
+    }
+
+    /* Main content */
+    .main {
+      margin-top: 60px;
+      margin-left: 0;
+      padding: 20px;
+      transition: margin-left 0.3s;
+    }
+    .main.shifted {
+      margin-left: 230px;
+    }
+
+    .logo-title {
+      font-size: 28px;
+      color: blueviolet;
+      margin-bottom: 10px;
+    }
+    .header1 {
+      font-size: 24px;
+      margin-bottom: 30px;
+    }
+
+    /* Dashboard cards */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .metric-card {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .metric-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .metric-icon {
+      font-size: 32px;
+      color: blueviolet;
+      width: 50px;
+      text-align: center;
+    }
+    .metric-info {
+      flex: 1;
+    }
+    .metric-info h3 {
+      font-size: 20px;
+      margin-bottom: 5px;
+    }
+    .metric-info p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: rgb(122, 71, 171);
+      color: antiquewhite;
+      padding: 30px 20px;
+      margin-top: 40px;
+    }
+    .footer .footer-sections {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: space-around;
+    }
+    .footer-section {
+      min-width: 200px;
+    }
+    .footer-section .foot {
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .footer-section .txt {
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+    .footer .end {
+      background-color: rgb(76, 21, 127);
+      text-align: center;
+      padding: 10px;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar .burger {
+        display: block;
+      }
+      .navlinks {
+        display: none;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background-color: blueviolet;
+        flex-direction: column;
+      }
+      .navlinks.show {
+        display: flex;
+      }
+      .sidebar {
+        top: 60px;
+      }
+      .main {
+        margin-left: 0;
+      }
+      .main.shifted {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="navlogo"></div>
+    <div class="burger" id="burgerBtn">&#9776;</div>
+    <div class="navlinks" id="navLinks">
+      <a href="#">Accessories</a>
+      <a href="#">Men</a>
+      <a href="#">Women</a>
+      <a href="#">Footwear</a>
+    </div>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <nav class="sidebar" id="sidebar">
+    <ul>
+      <li><a href="#" class="active">🏠 Dashboard</a></li>
+      <li><a href="#">🛍️ Orders</a></li>
+      <li><a href="#">💬 Messages</a></li>
+      <li><a href="#">⚙️ Settings</a></li>
+      <li><a href="#">🚪 Logout</a></li>
+    </ul>
+  </nav>
+
+  <div class="main" id="mainContent">
+    <div class="logo-title">MyShop</div>
+    <div class="header1">Welcome to your Dashboard</div>
+
+    <div class="metrics">
+      <div class="metric-card">
+        <div class="metric-icon">📦</div>
+        <div class="metric-info">
+          <h3>15 Orders</h3>
+          <p>Recent orders placed</p>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon">💰</div>
+        <div class="metric-info">
+          <h3>$1,300</h3>
+          <p>Revenue this month</p>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon">👤</div>
+        <div class="metric-info">
+          <h3>8 Messages</h3>
+          <p>Unread messages</p>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon">⚙️</div>
+        <div class="metric-info">
+          <h3>Settings</h3>
+          <p>Update preferences</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- More content / cards could go here -->
+  </div>
+
+  <footer class="footer">
+    <div class="footer-sections">
+      <div class="footer-section">
+        <div class="foot">Get to Know Us</div>
+        <div class="txt">About Lunava</div>
+        <div class="txt">Careers</div>
+        <div class="txt">Lunava Science</div>
+      </div>
+      <div class="footer-section">
+        <div class="foot">Connect with Us</div>
+        <div class="txt">Facebook</div>
+        <div class="txt">Twitter</div>
+        <div class="txt">Instagram</div>
+      </div>
+      <div class="footer-section">
+        <div class="foot">Let Us Help You</div>
+        <div class="txt">Lunava App Download</div>
+        <div class="txt">Your Account</div>
+        <div class="txt">Returns Centre</div>
+        <div class="txt">Help</div>
+      </div>
+    </div>
+    <div class="end">
+      © 2025 Lunava.com | Terms | Privacy | Ads
+    </div>
+  </footer>
+
+  <script>
+    const burgerBtn = document.getElementById('burgerBtn');
+    const navLinks = document.getElementById('navLinks');
+    const sidebar = document.getElementById('sidebar');
+    const mainContent = document.getElementById('mainContent');
+
+    burgerBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+      sidebar.classList.toggle('show');
+      mainContent.classList.toggle('shifted');
+    });
+
+    function logout() {
+      // Add logic for logout or redirect
+      alert('Logging out...');
+    }
+  </script>
+</body>
+</html>
